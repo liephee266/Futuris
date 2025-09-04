@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyse Personnalisée - Futuris</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>📊 Analyse Personnalisée</h1>
+            <nav>
+                <a href="index.html">Accueil</a>
+                <a href="bepc.html">BEPC</a>
+                <a href="bac.html">BAC</a>
+                <a href="chatbot.html">Chatbot</a>
+                <a href="analysis.html">Analyse</a>
+                <a href="mes-resultats.html">Mes Résultats</a>
+                <a href="profile.html">Mon Profil</a> <!-- Nouveau lien -->
+                <div class="auth-links">
+                    <!-- Ces liens seront mis à jour par JavaScript -->
+                    <a href="login.html">Connexion</a>
+                    <a href="login.html#register">S'inscrire</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="analysis-section">
+            <h2>🔍 Votre Analyse d'Orientation Personnalisée</h2>
+            <p>Entrez vos notes et objectifs pour obtenir des recommandations adaptées à votre profil</p>
+
+            <div class="analysis-form">
+                <div class="form-step active" id="step1">
+                    <h3>📝 Informations de Base</h3>
+                    <div class="form-group">
+                        <label for="userLevel">Votre niveau d'étude :</label>
+                        <select id="userLevel" onchange="updateFormByLevel()">
+                            <option value="">Sélectionnez votre niveau</option>
+                            <option value="bepc">Après le BEPC (Orientation vers les lycées)</option>
+                            <option value="bac">Après le BAC (Orientation vers les universités)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userName">Votre nom (optionnel) :</label>
+                        <input type="text" id="userName" placeholder="Entrez votre nom">
+                    </div>
+
+                    <button class="btn-primary" onclick="nextStep(2)">Suivant</button>
+                </div>
+
+                <div class="form-step" id="step2">
+                    <h3>📚 Vos Notes et Performances</h3>
+                    <div id="subjectsContainer">
+                        <!-- Les matières seront ajoutées dynamiquement -->
+                    </div>
+                    <div class="form-group">
+                        <label for="averageGrade">Moyenne générale :</label>
+                        <input type="number" id="averageGrade" min="0" max="20" step="0.1" placeholder="Ex: 14.5">
+                    </div>
+                    <button class="btn-secondary" onclick="prevStep(1)">Précédent</button>
+                    <button class="btn-primary" onclick="nextStep(3)">Suivant</button>
+                </div>
+
+                <div class="form-step" id="step3">
+                    <h3>🎯 Vos Intérêts et Objectifs</h3>
+                    <div class="form-group">
+                        <label for="interests">Centres d'intérêt (séparés par des virgules) :</label>
+                        <input type="text" id="interests" placeholder="Ex: Technologie, Santé, Éducation">
+                    </div>
+                    <div class="form-group">
+                        <label for="careerGoals">Objectifs de carrière :</label>
+                        <textarea id="careerGoals" placeholder="Décrivez vos aspirations professionnelles..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="preferredLocation">Lieu d'étude préféré :</label>
+                        <select id="preferredLocation">
+                            <option value="">Indifférent</option>
+                            <option value="Brazzaville">Brazzaville</option>
+                            <option value="Pointe-Noire">Pointe-Noire</option>
+                            <option value="Dolisie">Dolisie</option>
+                            <option value="Owando">Owando</option>
+                        </select>
+                    </div>
+                    <button class="btn-secondary" onclick="prevStep(2)">Précédent</button>
+                    <button class="btn-primary" onclick="analyzeProfile()">Analyser mon profil</button>
+                </div>
+
+                <div class="form-step" id="step4">
+                    <h3>📈 Votre Analyse Personnalisée</h3>
+                    <div id="analysisResults">
+                        <!-- Les résultats seront affichés ici -->
+                    </div>
+                    <button class="btn-secondary" onclick="restartAnalysis()">Nouvelle analyse</button>
+                    <button class="btn-primary" onclick="saveAnalysis()">Enregistrer mes résultats</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Futuris - Analyse Personnalisée</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/analysis.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+    // Vérifier l'authentification au chargement
+    document.addEventListener('DOMContentLoaded', function() {
+        // Vérifier si l'utilisateur est connecté
+        const isAuthenticated = authManager.checkAuthStatus();
+        
+        // Si l'utilisateur n'est pas connecté et essaie d'accéder à une page protégée
+        const protectedPages = ['profile.html', 'mes-resultats.html', 'analysis.html'];
+        const currentPage = window.location.pathname.split('/').pop();
+        
+        if (!isAuthenticated && protectedPages.includes(currentPage)) {
+            showMessage('Veuillez vous connecter pour accéder à cette page', 'error');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 2000);
+        }
+    });
+    </script>
+</body>
+</html>

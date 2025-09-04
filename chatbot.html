@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Futuris - Assistant d'Orientation</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🤖 Chatbot Futuris</h1>
+            <nav>
+                <a href="index.html">Accueil</a>
+                <a href="bepc.html">BEPC</a>
+                <a href="bac.html">BAC</a>
+                <a href="chatbot.html">Chatbot</a>
+                <a href="analysis.html">Analyse</a>
+                <a href="mes-resultats.html">Mes Résultats</a>
+                <a href="profile.html">Mon Profil</a> <!-- Nouveau lien -->
+                <div class="auth-links">
+                    <!-- Ces liens seront mis à jour par JavaScript -->
+                    <a href="login.html">Connexion</a>
+                    <a href="login.html#register">S'inscrire</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="chatbot-section">
+            <h2>💬 Assistant d'Orientation Intelligent</h2>
+            
+            <div class="chatbot-options">
+                <div class="option-card" onclick="startStandardChat()">
+                    <h3>🆓 Version Standard</h3>
+                    <p>Conseils basés sur notre base de données locale</p>
+                    <p class="price">Gratuit</p>
+                </div>
+                
+                <div class="option-card" onclick="startPremiumChat()">
+                    <h3>💎 Version Premium</h3>
+                    <p>Analyse approfondie avec intelligence artificielle</p>
+                    <p class="price">5 000 FCFA</p>
+                </div>
+            </div>
+
+            <div id="chatContainer" class="chat-container" style="display: none;">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        Bonjour ! Je suis Futuris, votre assistant d'orientation. 
+                        Sur quel niveau d'étude souhaitez-vous être orienté ?
+                        <br><br>
+                        1. BEPC (Orientation vers les lycées)
+                        <br>
+                        2. BAC (Orientation vers les universités)
+                    </div>
+                </div>
+                
+                <div class="chat-input">
+                    <input type="text" id="userInput" placeholder="Tapez votre message..." onkeypress="handleKeyPress(event)">
+                    <button onclick="sendMessage()">Envoyer</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Futuris - Chatbot d'Orientation</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+    // Vérifier l'authentification au chargement
+    document.addEventListener('DOMContentLoaded', function() {
+        // Vérifier si l'utilisateur est connecté
+        const isAuthenticated = authManager.checkAuthStatus();
+        
+        // Si l'utilisateur n'est pas connecté et essaie d'accéder à une page protégée
+        const protectedPages = ['profile.html', 'mes-resultats.html', 'analysis.html'];
+        const currentPage = window.location.pathname.split('/').pop();
+        
+        if (!isAuthenticated && protectedPages.includes(currentPage)) {
+            showMessage('Veuillez vous connecter pour accéder à cette page', 'error');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 2000);
+        }
+    });
+    </script>
+</body>
+</html>

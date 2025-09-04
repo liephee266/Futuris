@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Futuris</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>🎓 Futuris</h1>
+                <p>Votre guide d'orientation scolaire</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="switchAuthTab('login')">Connexion</button>
+                <button class="tab-btn" onclick="switchAuthTab('register')">Créer un compte</button>
+            </div>
+            
+            <div class="tab-content active" id="login-tab">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="votre.email@exemple.cg" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">Mot de passe</label>
+                        <input type="password" id="loginPassword" placeholder="Votre mot de passe" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="rememberMe"> Se souvenir de moi
+                        </label>
+                    </div>
+                    
+                    <button type="button" class="btn-primary auth-btn" onclick="loginUser()">Se connecter</button>
+                    
+                    <div class="auth-links">
+                        <a href="#" onclick="switchAuthTab('forgot')">Mot de passe oublié ?</a>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="tab-content" id="register-tab">
+                <form id="registerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">Prénom</label>
+                            <input type="text" id="firstName" placeholder="Votre prénom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Nom</label>
+                            <input type="text" id="lastName" placeholder="Votre nom" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" placeholder="votre.email@exemple.cg" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPassword">Mot de passe</label>
+                        <input type="password" id="registerPassword" placeholder="Au moins 6 caractères" required minlength="6">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirmer le mot de passe</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirmez votre mot de passe" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="acceptTerms" required> 
+                            J'accepte les <a href="#" onclick="showTerms()">Conditions d'utilisation</a>
+                        </label>
+                    </div>
+                    
+                    <button type="button" class="btn-primary auth-btn" onclick="registerUser()">Créer un compte</button>
+                </form>
+            </div>
+            
+            <div class="tab-content" id="forgot-tab">
+                <form id="forgotForm">
+                    <div class="form-group">
+                        <label for="forgotEmail">Email</label>
+                        <input type="email" id="forgotEmail" placeholder="votre.email@exemple.cg" required>
+                        <small>Un lien de réinitialisation sera envoyé à cette adresse</small>
+                    </div>
+                    
+                    <button type="button" class="btn-primary auth-btn" onclick="resetPassword()">Envoyer le lien</button>
+                    
+                    <div class="auth-links">
+                        <a href="#" onclick="switchAuthTab('login')">Retour à la connexion</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="auth-footer">
+            <p>&copy; 2024 Futuris - Tous droits réservés</p>
+        </div>
+    </div>
+
+    <!-- Ajout des scripts nécessaires -->
+    <script src="js/storage.js"></script>
+    <script src="js/dataManager.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

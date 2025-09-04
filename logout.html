@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Déconnexion - Futuris</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <div class="auth-card logout-card">
+            <div class="logout-icon">👋</div>
+            <h2>Déconnexion en cours</h2>
+            <p>Vous allez être déconnecté de votre compte Futuris.</p>
+            
+            <div class="logout-actions">
+                <button class="btn-primary" onclick="confirmLogout()">Se déconnecter</button>
+                <button class="btn-secondary" onclick="cancelLogout()">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        function confirmLogout() {
+            logoutUser();
+        }
+        
+        function cancelLogout() {
+            // Retour à la page précédente ou à l'accueil
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
